@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "audio-dsp",
+  "version": "1.0.0",
+  "description": "Engineering rules, reference math and a measurement harness for real-time audio DSP: filters, dynamics, saturation, oscillators, delays, reverb, FFT/STFT, oversampling, smoothing and plugin code in C++, Swift and Rust.",
+  "author": {
+    "name": "cwalo",
+    "url": "https://github.com/cwalo"
+  },
+  "homepage": "https://github.com/cwalo/audio-dsp-skills",
+  "repository": "https://github.com/cwalo/audio-dsp-skills",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "dsp",
+    "real-time",
+    "plugin",
+    "vst3",
+    "audio-unit",
+    "juce",
+    "clap",
+    "avaudioengine",
+    "vdsp",
+    "filters",
+    "aliasing"
+  ]
+}

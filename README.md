@@ -16,34 +16,87 @@ building blocks, render the processor offline and measure it, and report the mea
 
 | Path | Contents |
 |---|---|
-| `audio-dsp/SKILL.md` | Workflow, invariants every processor must hold, which algorithm to use (and which to avoid), red flags for code review |
-| `audio-dsp/references/` | One file per topic: fundamentals, real-time and signal flow, nonlinearities, filters, delay lines, dynamics, oscillators, spectral processing, timing/MIDI/state, verification, performance and shipping |
-| `audio-dsp/references/languages/` | Per-language notes (C++, Swift, Rust): real-time traps, atomics, denormals, FFT libraries, tooling, frameworks, offline render program. Other languages get a first-principles checklist; add a file to support one permanently. |
-| `audio-dsp/scripts/dsp_harness.py` | Generates test signals and measures a processor's output: single-tone and two-tone aliasing, transfer curve and headroom, frequency response, clicks, block-size invariance, latency/null, NaN/instability/denormals. Needs Python 3.9+ and NumPy; before/after plots (`--plot`) also need matplotlib. |
-| `audio-dsp/evals/` | Test cases in the format `claude plugin eval` reads |
+| `skills/audio-dsp/SKILL.md` | Workflow, invariants every processor must hold, which algorithm to use (and which to avoid), red flags for code review |
+| `skills/audio-dsp/references/` | One file per topic: fundamentals, real-time and signal flow, nonlinearities, filters, delay lines, dynamics, oscillators, spectral processing, timing/MIDI/state, verification, performance and shipping |
+| `skills/audio-dsp/references/languages/` | Per-language notes (C++, Swift, Rust): real-time traps, atomics, denormals, FFT libraries, tooling, frameworks, offline render program. Other languages get a first-principles checklist; add a file to support one permanently. |
+| `skills/audio-dsp/scripts/dsp_harness.py` | Generates test signals and measures a processor's output: single-tone and two-tone aliasing, transfer curve and headroom, frequency response, clicks, block-size invariance, latency/null, NaN/instability/denormals. Needs Python 3.9+ and NumPy; before/after plots (`--plot`) also need matplotlib. |
+| `evals/` | Test cases for `claude plugin eval` (not installed with the skill) |
 
-#### Install
+## Install
 
-Claude Code loads skills from `~/.claude/skills/`. Symlink the skill there so updates to this repo apply directly:
+The repository is an [Agent Plugin](https://agent-plugins.org): the root `plugin.json` and the `skills/` folder work
+in any client that supports the format, and it also carries manifests for Claude Code (`.claude-plugin/`), Codex
+(`.codex-plugin/`) and Cursor (`.cursor-plugin/`).
+
+### skills.sh (any agent)
 
 ```bash
-git clone git@github.com:cwalo/audio-dsp-skills.git
-ln -s "$PWD/audio-dsp-skills/audio-dsp" ~/.claude/skills/audio-dsp
+npx skills@latest add https://github.com/cwalo/audio-dsp-skills --skill audio-dsp
 ```
 
-Or copy the `audio-dsp` folder into `~/.claude/skills/` (or a project's `.claude/skills/`).
-
-#### Measurement harness
+### Claude Code
 
 ```bash
-H=~/.claude/skills/audio-dsp/scripts/dsp_harness.py
+/plugin marketplace add cwalo/audio-dsp-skills
+/plugin install audio-dsp@audio-dsp-skills
+```
+
+To offer it to everyone working in a repository, add this to the repository's `.claude/settings.json`:
+
+```json
+{
+  "enabledPlugins": {
+    "audio-dsp@audio-dsp-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "audio-dsp-skills": {
+      "source": { "source": "github", "repo": "cwalo/audio-dsp-skills" }
+    }
+  }
+}
+```
+
+### Codex
+
+Open **Plugins** in Codex and search for "Audio DSP" once the plugin is listed. Until then, use skills.sh above, or
+copy `skills/audio-dsp` into a [Codex skills folder](https://developers.openai.com/codex/skills/#where-to-save-skills).
+
+### Cursor
+
+Install it from the Cursor Marketplace once it is listed, or put a clone of this repository in
+`~/.cursor/plugins/local/`.
+
+### Manual
+
+Clone the repository and symlink the skill folder into your agent's skills directory, so `git pull` updates it:
+
+```bash
+git clone https://github.com/cwalo/audio-dsp-skills.git
+ln -s "$PWD/audio-dsp-skills/skills/audio-dsp" ~/.claude/skills/audio-dsp
+```
+
+## Measurement harness
+
+```bash
+H=path/to/skills/audio-dsp/scripts/dsp_harness.py
 python3 $H gen alias stim.wav --sr 48000              # write a test signal (+ stim.wav.json)
 # ...render your processor offline over stim.wav into out.wav...
 python3 $H measure alias out.wav --meta stim.wav.json  # prints the numbers and RESULT: PASS/FAIL
 python3 $H --help
 ```
 
-`audio-dsp/references/verification.md` explains each check and how to render a processor offline from Swift or C++.
+`skills/audio-dsp/references/verification.md` explains each check and how to render a processor offline from Swift or C++.
+
+## Evals
+
+```bash
+claude plugin eval .
+```
+
+## Releasing
+
+Run the **Release** workflow from the Actions tab with a version such as `1.1.0`. It sets that version in every
+manifest, commits, tags and creates a GitHub release.
 
 ## Credit
 

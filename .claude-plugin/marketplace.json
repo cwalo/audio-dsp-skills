@@ -1,0 +1,40 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "audio-dsp-skills",
+  "version": "1.0.0",
+  "owner": {
+    "name": "cwalo",
+    "url": "https://github.com/cwalo"
+  },
+  "metadata": {
+    "description": "Agent skills for real-time audio processing."
+  },
+  "plugins": [
+    {
+      "name": "audio-dsp",
+      "description": "Engineering rules, reference math and a measurement harness for real-time audio DSP: filters, dynamics, saturation, oscillators, delays, reverb, FFT/STFT, oversampling, smoothing and plugin code in C++, Swift and Rust.",
+      "version": "1.0.0",
+      "author": {
+        "name": "cwalo"
+      },
+      "repository": "https://github.com/cwalo/audio-dsp-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "audio",
+        "dsp",
+        "real-time",
+        "plugin",
+        "vst3",
+        "audio-unit",
+        "juce",
+        "clap",
+        "avaudioengine",
+        "vdsp",
+        "filters",
+        "aliasing"
+      ],
+      "source": "./"
+    }
+  ]
+}

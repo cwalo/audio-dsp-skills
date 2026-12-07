@@ -1,0 +1,41 @@
+{
+  "name": "audio-dsp",
+  "version": "1.0.0",
+  "description": "Engineering rules, reference math and a measurement harness for real-time audio DSP: filters, dynamics, saturation, oscillators, delays, reverb, FFT/STFT, oversampling, smoothing and plugin code in C++, Swift and Rust.",
+  "author": {
+    "name": "cwalo",
+    "url": "https://github.com/cwalo"
+  },
+  "homepage": "https://github.com/cwalo/audio-dsp-skills",
+  "repository": "https://github.com/cwalo/audio-dsp-skills",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "dsp",
+    "real-time",
+    "plugin",
+    "vst3",
+    "audio-unit",
+    "juce",
+    "clap",
+    "avaudioengine",
+    "vdsp",
+    "filters",
+    "aliasing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Audio DSP",
+    "shortDescription": "Write and verify real-time audio DSP",
+    "longDescription": "Engineering rules, reference math and a measurement harness for real-time audio DSP: filters, dynamics, saturation, oscillators, delays, reverb, FFT/STFT, oversampling, smoothing and plugin code in C++, Swift and Rust.",
+    "developerName": "cwalo",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/cwalo/audio-dsp-skills",
+    "defaultPrompt": [
+      "Review this processor for aliasing, clicks and block-size dependence.",
+      "Build an anti-aliased saturator and measure it with the harness.",
+      "Find out why this effect clicks when I automate it."
+    ],
+    "termsOfServiceURL": "https://github.com/cwalo/audio-dsp-skills/blob/main/LICENSE"
+  }
+}

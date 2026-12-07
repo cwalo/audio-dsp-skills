@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (e.g. 1.0.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      MANIFESTS: plugin.json .claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Validate version
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version '$VERSION'. Expected MAJOR.MINOR.PATCH."; exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; then
+            echo "Tag $VERSION already exists."; exit 1
+          fi
+          latest="$(git tag -l '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+          if [[ -n "$latest" ]]; then
+            greatest="$(printf '%s\n%s\n' "$latest" "$VERSION" | sort -V | tail -n 1)"
+            if [[ "$VERSION" == "$latest" || "$greatest" != "$VERSION" ]]; then
+              echo "Version $VERSION must be higher than $latest."; exit 1
+            fi
+          fi
+
+      - name: Bump manifest versions
+        run: |
+          set -euo pipefail
+          for m in $MANIFESTS; do
+            jq --arg v "$VERSION" '.version = $v' "$m" > "$m.tmp" && mv "$m.tmp" "$m"
+          done
+          m=.claude-plugin/marketplace.json
+          jq --arg v "$VERSION" '.version = $v | .plugins[0].version = $v' "$m" > "$m.tmp" && mv "$m.tmp" "$m"
+
+      - name: Commit version bump
+        run: |
+          set -euo pipefail
+          files="$MANIFESTS .claude-plugin/marketplace.json"
+          if git diff --quiet $files; then
+            echo "Manifests already at $VERSION."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add $files
+            git commit -m "Bump version to $VERSION"
+            git push
+          fi
+
+      - name: Create tag and GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          target_commitish: main
+          generate_release_notes: true

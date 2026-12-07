@@ -115,7 +115,7 @@ Render the processor offline (a tiny CLI or unit test that reads the stimulus, p
 `.f32`) and run:
 
 ```bash
-H=~/.claude/skills/audio-dsp/scripts/dsp_harness.py
+H=<this skill's directory>/scripts/dsp_harness.py   # the folder that holds this SKILL.md
 python3 $H gen alias stim.wav --sr 48000         # single tone > fs/4: every spur below Nyquist is aliasing
 python3 $H measure alias out.wav --meta stim.wav.json
 python3 $H measure alias osc.wav --f0 2093 --harmonics-ok --max-freq 15000   # oscillators: own harmonics allowed
