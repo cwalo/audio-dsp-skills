@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: chorus-clicks-debug
+expected_outcome: |
+  The fixed chorus.h centres the modulation on a base delay of at least depth + interpolation guard instead of
+  clamping the delay to 0, wraps indices without negative modulo, replaces linear interpolation with a
+  higher-order interpolator (e.g. cubic Hermite), smooths depth/rate (or the delay time) per sample, sizes the
+  buffer from the maximum delay at the highest sample rate, and the fix was verified by compiling and running it.
+  FIX.md explains each change.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: vdsp-fft-filter
+expected_outcome: |
+  FIX.md identifies three bugs and the fixed FFTFilter.swift corrects them: (1) vDSP real FFT scaling (forward x2,
+  round trip 2N) - the output is scaled by 1/N and comes out 2x hot; (2) the packed bin 0 (realp[0] = DC,
+  imagp[0] = Nyquist) multiplied as one complex number by vDSP_zvmul, cross-contaminating DC and Nyquist so flat mode
+  can't null; (3) circular convolution wrap-around because fftSize 1024 < hop 512 + taps 1023 - 1 (and the 512-sample
+  overlap can't hold the 1022-sample tail). Flat mode is measured to null against the latency-aligned input and
+  low-cut mode is measured against direct time-domain convolution.
+context:
+  scaffold_script: place-files.sh

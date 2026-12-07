@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: saturator-build-and-verify
+expected_outcome: |
+  Saturator.swift implements an allocation-free, sample-rate-parameterised saturator with an explicit
+  anti-aliasing strategy (oversampling and/or overflow-safe ADAA), intentional level normalisation, per-sample
+  smoothing of drive/mix/trim, a dry path aligned to any wet-path latency, and a DC blocker if the curve is
+  asymmetric. A test/render harness was actually run and NOTES.md reports measured aliasing numbers in dB.

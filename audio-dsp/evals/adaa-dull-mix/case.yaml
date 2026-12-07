@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: adaa-dull-mix
+expected_outcome: |
+  FIX.md explains that base-rate ADAA1 reduces to a two-tap average in the near-linear region (half-sample delay,
+  cos(pi f/fs) roll-off: about -2 dB at 10 kHz and -8 dB at 18 kHz at 48 kHz), that the undelayed dry path combs
+  against the half-sample-delayed wet path at intermediate mix, and that 1/tanh(drive) boosts the wet path by about
+  2.4 dB at drive 1. The fixed saturator.h keeps anti-aliasing (e.g. ADAA at 2x or more, or oversampling), aligns dry
+  to the measured wet latency, and the run reports measured frequency response and aliasing numbers.
+context:
+  scaffold_script: place-files.sh

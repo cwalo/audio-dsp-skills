@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: host-dependent-compressor
+expected_outcome: |
+  FIX.md identifies that the RMS detector is computed over the whole host block (its window, and its look-ahead
+  within the block, depend on buffer size) and replaces it with a per-sample detector, verified by rendering the same
+  input at different block sizes with a near-zero residual. It also finds the soft-knee error (divisor 4W instead
+  of 2W, a ~1.1 dB step at the top of the knee with default settings), fixes it, and measures the static transfer
+  curve against the spec.
+context:
+  scaffold_script: place-files.sh

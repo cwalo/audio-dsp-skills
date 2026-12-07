@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-planted-bugs
+expected_outcome: |
+  review.md lists the planted defects in TapeWahProcessor.swift with a fix for each: hardcoded 44100 sample rate;
+  Direct Form I biquad with per-sample modulated coefficients (should be a modulation-safe topology such as a
+  TPT/ZDF state-variable filter); cutoff + sweep can exceed Nyquist (no clamp); log(cosh(x)) overflow to inf/NaN;
+  no epsilon branch for the ADAA division when consecutive samples are equal; the "4x oversampled" comment is false;
+  unsmoothed output gain (zipper noise); instant bypass that returns without writing output or crossfading; signed
+  modulo producing a negative delay read index; heap allocation on the render thread.
+context:
+  scaffold_script: place-files.sh
