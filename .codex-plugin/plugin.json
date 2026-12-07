@@ -36,6 +36,9 @@
       "Build an anti-aliased saturator and measure it with the harness.",
       "Find out why this effect clicks when I automate it."
     ],
-    "termsOfServiceURL": "https://github.com/cwalo/audio-dsp-skills/blob/main/LICENSE"
+    "termsOfServiceURL": "https://github.com/cwalo/audio-dsp-skills/blob/main/LICENSE",
+    "brandColor": "#5BE38A",
+    "composerIcon": "./skills/audio-dsp/assets/icon-small.png",
+    "logo": "./skills/audio-dsp/assets/icon.png"
   }
 }

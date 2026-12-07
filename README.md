@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="skills/audio-dsp/assets/icon.png" alt="Audio DSP icon: soft-clip transfer curves stepping from red to green" width="160">
+</p>
+
 # audio-dsp-skills
 
 Agent skills for real-time audio processing.

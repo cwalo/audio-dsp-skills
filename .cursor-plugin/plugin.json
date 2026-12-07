@@ -25,5 +25,6 @@
   ],
   "skills": [
     "skills/audio-dsp"
-  ]
+  ],
+  "logo": "skills/audio-dsp/assets/icon.png"
 }
